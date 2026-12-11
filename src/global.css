@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 :root {
   --font-display:
     Spline Sans, Inter, ui-sans-serif, system-ui, sans-serif, Apple Color Emoji, Segoe UI Emoji,
@@ -6,4 +10,154 @@
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, monospace;
   --font-rounded: 'SF Pro Rounded', 'Hiragino Maru Gothic ProN', Meiryo, 'MS PGothic', sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
+}
+
+/*
+ * Styles shared by the auth pages (login, forgot-password).
+ * Page-specific tweaks are added as utility classes next to these,
+ * and utilities override components because they come later.
+ */
+@layer components {
+  /* Page shell */
+  .screen-bg {
+    @apply flex-1 overflow-hidden;
+  }
+  .glow {
+    @apply absolute rounded-full;
+  }
+  .page-container {
+    @apply grow justify-center px-[22px] py-7;
+  }
+
+  /* Card */
+  .card {
+    @apply relative w-full max-w-[430px] self-center rounded-[22px] bg-white px-6 py-7 shadow-card;
+  }
+  .close-button {
+    @apply absolute right-3 top-3 z-[1] h-9 w-9 items-center justify-center;
+  }
+
+  /* Brand header */
+  .brand-row {
+    @apply mb-[18px] flex-row items-center justify-center gap-3.5;
+  }
+  .brand-logo {
+    @apply h-[62px] w-[62px] rounded-[17px];
+  }
+  .brand-name {
+    @apply text-[27px] font-bold tracking-[-0.8px] text-brand;
+  }
+
+  /* Text field with floating label */
+  .field {
+    @apply mb-3 min-h-12 rounded-xl border-[1.5px] border-[#d0d0d0] bg-field;
+  }
+  .field-focused {
+    @apply border-primary;
+  }
+  .floating-label {
+    @apply absolute -top-[9px] left-3 z-[1] bg-field px-1 text-[12px] text-label;
+  }
+  .field-input {
+    @apply min-h-[46px] px-4 text-[17px] text-[#111];
+  }
+
+  /* Feedback and actions */
+  .error-message {
+    @apply mb-3 text-[14px] text-danger;
+  }
+  .primary-button {
+    @apply min-h-[50px] items-center justify-center rounded-[18px] bg-primary shadow-button active:opacity-[0.88];
+  }
+  .primary-button-text {
+    @apply text-[17px] font-bold text-white;
+  }
+  .link {
+    @apply font-bold text-link;
+  }
+  .muted-text {
+    @apply text-[13px] text-[#777];
+  }
+
+  /* ---------- Admin dashboard ---------- */
+
+  /* Top bar */
+  .admin-topbar {
+    @apply min-h-[52px] flex-row flex-nowrap items-center gap-2 px-3 md:gap-3 md:px-6;
+  }
+  .topbar-icon-button {
+    @apply h-8 min-w-8 flex-row items-center justify-center gap-1 rounded-md bg-white/15 hover:bg-white/30;
+  }
+  .topbar-icon-button-compact {
+    @apply h-[26px] min-w-[26px];
+  }
+  .topbar-pill {
+    @apply flex-row items-center gap-1 rounded-[10px] border-[1.5px] border-[#e2e8f0] bg-white px-3 py-1 hover:border-[#378ADD];
+  }
+  .topbar-pill-text {
+    @apply text-[14px] font-semibold text-[#185FA5];
+  }
+
+  /* Home tiles (default = desktop, *-compact = phones) */
+  .admin-tile {
+    @apply relative min-h-[180px] flex-1 justify-between overflow-hidden rounded-xl border-[1.5px] border-black/10 bg-white p-6;
+  }
+  .admin-tile-compact {
+    @apply min-h-[140px] p-4;
+  }
+  .admin-tile-corner {
+    @apply absolute -right-6 -top-6 h-[90px] w-[90px] rounded-full opacity-10;
+  }
+  .admin-tile-icon {
+    @apply h-[52px] w-[52px] items-center justify-center rounded-xl;
+  }
+  .admin-tile-icon-compact {
+    @apply h-10 w-10;
+  }
+  .admin-tile-title {
+    @apply mb-1 text-[17px] font-bold text-[#16223f];
+  }
+  .admin-tile-title-compact {
+    @apply text-[14px];
+  }
+  .admin-tile-desc {
+    @apply text-[13px] leading-[18px] text-black/60;
+  }
+  .admin-tile-desc-compact {
+    @apply text-[11px] leading-[15px];
+  }
+  .admin-tile-open {
+    @apply mt-2 flex-row items-center justify-end gap-1;
+  }
+
+  /* Mobile bottom navigation */
+  .bottom-nav {
+    @apply flex-row border-t border-[#e2e8f0] bg-white;
+  }
+  .bottom-nav-tab {
+    @apply min-w-0 flex-1 items-center justify-center gap-[2px] py-1.5;
+  }
+  .bottom-nav-icon {
+    @apply h-7 w-[34px] items-center justify-center rounded-lg;
+  }
+  .bottom-nav-label {
+    @apply max-w-full px-0.5 text-center text-[9px] leading-[10px];
+  }
+
+  /* Pop-up menus and sheets */
+  .menu-card {
+    @apply absolute min-w-[220px] rounded-xl bg-white py-1 shadow-menu;
+  }
+  .menu-item {
+    @apply flex-row items-center gap-3 px-4 py-2.5 hover:bg-black/5;
+  }
+  .menu-item-text {
+    @apply text-[15px] text-[#1f2937];
+  }
+  .menu-divider {
+    @apply my-1 h-px bg-black/10;
+  }
+  .sheet-backdrop {
+    @apply flex-1 bg-black/40;
+  }
 }
